@@ -24,12 +24,23 @@ INSERT INTO transactions VALUES
 
 -- My assignment queries
 -- 1. Fraud transactions: customer_id, merchant, amount
-
+SELECT customer_id, merchant, amount
+FROM transactions
+WHERE is_fraud = TRUE;
 
 -- 2. POS transactions under 50
+select * from transactions 
+where channel = 'pos' And amount < 50;
+
 
 
 -- 3. The 3 most recent transactions
-
+select * from transactions 
+order by txn_date desc, transaction_id desc
+limit 3;
 
 -- 4. Online transactions from customer 101 or 102
+select * from transactions 
+where (customer_id = 101 or customer_id = 102) 
+And channel = 'online'
+  
